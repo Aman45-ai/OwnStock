@@ -1,36 +1,40 @@
 import { LockKeyhole, ShieldCheck, User } from 'lucide-react'
 import React, { useContext } from 'react'
-import logo from '../../assets/logo.png'
-import loginImage from '../../assets/loginImage.png'
+import logo from '../assets/logo.png'
+import loginImage from '../assets/loginImage.png'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
-import { IndividualContext } from '../../context/IndividualContext'
+import { IndividualContext } from '../context/IndividualContext'
+import { ROLE_HOME, ROLES } from '../utils/roles'
 
-const login = () => {
+const Login = () => {
     const { register, handleSubmit, formState: { errors } } = useForm()
     const { registeredUsers, setCurrentUser } = useContext(IndividualContext)
     const navigate = useNavigate()
+
     const onSubmit = (data) => {
-        console.log(data)
         const user = registeredUsers.find((value) => {
             return value.email === data.email && value.password === data.password
         })
+
         if (user) {
-            setCurrentUser(user)
-            localStorage.setItem("currentUser", JSON.stringify(user))
+            const userRole = user.role || ROLES.INDIVIDUAL
+
+            setCurrentUser({ ...user, role: userRole })
+            localStorage.setItem("currentUser", JSON.stringify({ ...user, role: userRole }))
             toast.success("Login successful!")
-            navigate('/individual/dashboard')
+            navigate(ROLE_HOME[userRole])
         } else {
             toast.error("Invalid email or password")
         }
-
     }
+
     return (
         <form className='bg-[#000309] px-5 py-5 min-h-dvh flex justify-between items-center' onSubmit={handleSubmit(onSubmit)}>
             <div className='lg:flex justify-center items-stretch w-full max-w-350 mx-auto border border-[#14181E] rounded-2xl'>
                 <div className='h-[92vh] w-1/2 hidden lg:block border-r border-[#14181E] rounded-2xl'>
-                    <img src={loginImage} alt="loginSideImage" className='w-full h-full object-contain ' />
+                    <img src={loginImage} alt="loginSideImage" className='w-full h-full object-contain' />
                 </div>
                 <div className='lg:w-1/2 bg-[#060B11] flex items-center rounded-2xl'>
                     <div className='w-full max-w-105 mx-auto px-8'>
@@ -42,7 +46,6 @@ const login = () => {
                             <p className='text-sm text-zinc-400'>Login to continue to your account</p>
                         </div>
                         <div>
-
                             <div className='py-2'>
                                 <p className='text-sm text-zinc-200 py-2'>Email</p>
                                 <div className='text-white flex items-center border border-zinc-800 px-2 py-3 gap-1.5 rounded-lg w-full bg-[#0F1218]'>
@@ -54,28 +57,28 @@ const login = () => {
                                         }
                                     })} className='w-full px-2 focus:outline-none text-base' />
                                 </div>
-                                {errors.email && (<p className="text-red-400 text-xs"> {errors.email.message} </p>
-                                )}
+                                {errors.email && (<p className="text-red-400 text-xs"> {errors.email.message} </p>)}
+
                                 <div className='py-2'>
                                     <p className='text-sm text-zinc-200 py-2'>Password</p>
                                     <div className='text-white flex items-center border border-zinc-800 px-2 py-3 gap-1.5 rounded-lg w-full bg-[#0F1218]'>
                                         <LockKeyhole />
                                         <input type="password" placeholder='Enter your password' {...register("password", {
                                             required: "Password is required!",
-
                                         })} className='w-full px-2 focus:outline-none text-base' />
                                     </div>
                                     {errors.password && (<p className="text-red-400 text-xs"> {errors.password.message} </p>)}
                                 </div>
+
                                 <div className='py-4 w-full flex justify-center items-center'>
-                                    <button className='bg-[#01b0ad]  hover:shadow-[0_20px_35px_rgba(0,222,218,0.25)] w-full text-white py-3 text-xl cursor-pointer rounded-lg '>Login</button>
+                                    <button className='bg-[#01b0ad] hover:shadow-[0_20px_35px_rgba(0,222,218,0.25)] w-full text-white py-3 text-xl cursor-pointer rounded-lg'>Login</button>
                                 </div>
                             </div>
+
                             <div className='flex justify-center items-center'>
                                 <p className='text-xs text-gray-400'>
                                     Don't have an account?{" "}
-                                    <Link to="/individual/signup" className="text-base text-[#00d5d8] cursor-pointer"
-                                    >Sign up </Link>
+                                    <Link to="/signup" className="text-base text-[#00d5d8] cursor-pointer">Sign up </Link>
                                 </p>
                             </div>
                         </div>
@@ -86,9 +89,8 @@ const login = () => {
                                     <ShieldCheck size={24} className="text-[#00deda]" />
                                 </div>
                                 <div>
-                                    <h3 className="text-white text-sm font-medium"> Your data is safe with us </h3>
-
-                                    <p className="text-zinc-400 text-xs leading-relaxed mt-1"> We use industry-standard encryption <br /> to protect your information. </p>
+                                    <h3 className="text-white text-sm font-medium">Your data is safe with us</h3>
+                                    <p className="text-zinc-400 text-xs leading-relaxed mt-1">We use industry-standard encryption <br /> to protect your information.</p>
                                 </div>
                             </div>
                         </div>
@@ -99,4 +101,4 @@ const login = () => {
     )
 }
 
-export default login
+export default Login

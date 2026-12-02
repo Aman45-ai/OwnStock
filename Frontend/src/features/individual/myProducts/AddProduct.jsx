@@ -1,7 +1,7 @@
 import { ArrowLeft, Calendar, FileText, Package, ShieldCheck, Store } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
-import { useContext, useState } from 'react'
+import { useContext } from 'react'
 import { IndividualContext } from '../../../context/IndividualContext'
 
 const AddProduct = () => {
