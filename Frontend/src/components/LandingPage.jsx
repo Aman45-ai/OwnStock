@@ -8,7 +8,12 @@ const LogoIcon = ({ className = "w-10 h-10" }) => (
       strokeWidth="3"
       strokeLinejoin="round"
     />
-    <path d="M6 14l18 10 18-10M24 24v20" stroke="#14e0c8" strokeWidth="3" strokeLinejoin="round" />
+    <path
+      d="M6 14l18 10 18-10M24 24v20"
+      stroke="#14e0c8"
+      strokeWidth="3"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -22,28 +27,51 @@ const ShieldIcon = ({ className = "w-5 h-5" }) => (
       strokeWidth="1.8"
       strokeLinejoin="round"
     />
-    <path d="M8.5 12l2.5 2.5 4.5-5" stroke="#14e0c8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d="M8.5 12l2.5 2.5 4.5-5"
+      stroke="#14e0c8"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
 const LockIcon = ({ className = "w-5 h-5" }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className}>
     <rect x="5" y="11" width="14" height="10" rx="2" fill="#14e0c8" />
-    <path d="M8 11V8a4 4 0 118 0v3" stroke="#14e0c8" strokeWidth="2" strokeLinecap="round" />
+    <path
+      d="M8 11V8a4 4 0 118 0v3"
+      stroke="#14e0c8"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
   </svg>
 );
 
 const CheckCircle = () => (
   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-400/20 ring-1 ring-teal-400/60">
     <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none">
-      <path d="M5 12l5 5 9-10" stroke="#14e0c8" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M5 12l5 5 9-10"
+        stroke="#14e0c8"
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   </span>
 );
 
 const ArrowRight = ({ className = "w-4 h-4" }) => (
   <svg viewBox="0 0 24 24" fill="none" className={className}>
-    <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d="M5 12h14M13 6l6 6-6 6"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -74,7 +102,14 @@ const StatCard = ({ icon, value, label, accent = "text-teal-300" }) => (
 );
 
 const DashboardMockup = () => {
-  const sidebar = ["Home", "Products", "Reminders", "Documents", "Insurance", "Settings"];
+  const sidebar = [
+    "Home",
+    "Products",
+    "Reminders",
+    "Documents",
+    "Insurance",
+    "Settings",
+  ];
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
 
   return (
@@ -89,14 +124,15 @@ const DashboardMockup = () => {
               <div
                 key={item}
                 className={`rounded-lg px-3 py-2 text-[11px] ${
-                  i === 0 ? "bg-teal-400/15 text-teal-300 ring-1 ring-teal-400/30" : "text-gray-400"
+                  i === 0
+                    ? "bg-teal-400/15 text-teal-300 ring-1 ring-teal-400/30"
+                    : "text-gray-400"
                 }`}
               >
                 {item}
               </div>
             ))}
           </aside>
-
 
           <div className="flex-1">
             <div className="mb-4 flex items-center justify-between">
@@ -110,8 +146,16 @@ const DashboardMockup = () => {
             </div>
 
             <div className="grid grid-cols-4 gap-2">
-              <StatCard icon={<LogoIcon className="h-6 w-6" />} value="12" label="Total Products" />
-              <StatCard icon={<ShieldIcon className="h-6 w-6" />} value="10" label="Under Warranty" />
+              <StatCard
+                icon={<LogoIcon className="h-6 w-6" />}
+                value="12"
+                label="Total Products"
+              />
+              <StatCard
+                icon={<ShieldIcon className="h-6 w-6" />}
+                value="10"
+                label="Under Warranty"
+              />
               <StatCard
                 accent="text-orange-400"
                 icon={
@@ -136,7 +180,9 @@ const DashboardMockup = () => {
             </div>
 
             <div className="relative mt-4 rounded-xl border border-white/10 bg-white/5 p-4">
-              <p className="text-xs font-medium text-gray-200">Your Assets Overview</p>
+              <p className="text-xs font-medium text-gray-200">
+                Your Assets Overview
+              </p>
               <span className="absolute right-6 top-3 rounded-md bg-teal-400 px-2 py-0.5 text-[10px] font-semibold text-[#04201f]">
                 +12% ↗
               </span>
@@ -197,7 +243,10 @@ const PhoneMockup = () => {
       </div>
       <div className="space-y-2 rounded-xl bg-white/5 p-3">
         {items.map((item) => (
-          <div key={item} className="flex items-center gap-2 text-[11px] text-gray-200">
+          <div
+            key={item}
+            className="flex items-center gap-2 text-[11px] text-gray-200"
+          >
             <CheckCircle />
             {item}
           </div>
@@ -211,7 +260,10 @@ const PhoneMockup = () => {
 };
 
 const Hero = () => (
-  <section id="home" className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 pb-16 pt-6 lg:grid-cols-2 lg:px-10">
+  <section
+    id="home"
+    className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-6 pb-16 pt-6 lg:grid-cols-2 lg:px-10"
+  >
     <div>
       <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-teal-500/40 bg-teal-950/30 px-5 py-2 text-sm text-gray-100">
         <span className="text-teal-300">✦</span>
@@ -229,15 +281,21 @@ const Hero = () => (
       </h1>
 
       <p className="mt-8 max-w-lg text-lg leading-relaxed text-gray-200">
-        Register, manage and protect your products, warranties, insurance and important documents —
-        all in one secure place.
+        Register, manage and protect your products, warranties, insurance and
+        important documents — all in one secure place.
       </p>
 
       <div className="mt-10 flex flex-wrap gap-4">
-        <Link to="/login" className="flex items-center gap-2 rounded-full bg-teal-400 px-8 py-3.5 font-semibold text-[#04201f] shadow-[0_0_30px_rgba(20,224,200,0.4)] transition hover:bg-teal-300">
+        <Link
+          to="/login"
+          className="flex items-center gap-2 rounded-full bg-teal-400 px-8 py-3.5 font-semibold text-[#04201f] shadow-[0_0_30px_rgba(20,224,200,0.4)] transition hover:bg-teal-300"
+        >
           Login <ArrowRight />
         </Link>
-        <Link to="/signup" className="rounded-full border border-teal-400/60 px-8 py-3.5 font-semibold text-white transition hover:bg-teal-400/10">
+        <Link
+          to="/signup"
+          className="rounded-full border border-teal-400/60 px-8 py-3.5 font-semibold text-white transition hover:bg-teal-400/10"
+        >
           Create Account
         </Link>
       </div>
@@ -255,18 +313,27 @@ const CtaBanner = () => {
   const points = [
     { icon: <LockIcon />, label: "Encrypted Data" },
     { icon: <ShieldIcon />, label: "Secure Access" },
-    { icon: <LogoIcon className="h-5 w-5" />, label: "All Assets in One Place" },
+    {
+      icon: <LogoIcon className="h-5 w-5" />,
+      label: "All Assets in One Place",
+    },
   ];
   return (
     <section className="relative z-10 mx-auto max-w-5xl px-6 pb-16">
       <div className="rounded-3xl border border-teal-400/40 bg-[#041a1e]/70 px-6 py-8 text-center shadow-[0_0_50px_rgba(20,224,200,0.15)] backdrop-blur">
-        <h2 className="text-2xl font-bold text-white sm:text-3xl">Ready to take control of your assets?</h2>
+        <h2 className="text-2xl font-bold text-white sm:text-3xl">
+          Ready to take control of your assets?
+        </h2>
         <p className="mt-2 text-gray-300">
-          Login to manage your personal products, shop inventory or business dashboard from one secure place.
+          Login to manage your personal products, shop inventory or business
+          dashboard from one secure place.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-y-3 divide-white/10 sm:divide-x">
           {points.map((p) => (
-            <div key={p.label} className="flex items-center gap-2 px-8 text-gray-100">
+            <div
+              key={p.label}
+              className="flex items-center gap-2 px-8 text-gray-100"
+            >
               {p.icon}
               <span>{p.label}</span>
             </div>

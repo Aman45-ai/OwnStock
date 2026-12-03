@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react'
-import { useContext } from 'react'
+import { useContext     } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
 import { IndividualContext } from '../../../context/IndividualContext'
