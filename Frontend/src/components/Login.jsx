@@ -1,5 +1,5 @@
 import { LockKeyhole, ShieldCheck, User } from 'lucide-react'
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import logo from '../assets/logo.png'
 import loginImage from '../assets/loginImage.png'
 import { Link, useNavigate } from 'react-router-dom'
