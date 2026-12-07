@@ -1,6 +1,5 @@
 import { configDotenv } from "dotenv";
 
-
 configDotenv();
 
 const config = {
