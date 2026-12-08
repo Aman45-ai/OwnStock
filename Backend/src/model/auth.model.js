@@ -21,7 +21,7 @@ const userSchema = new mongoose.Schema({
     role:{
         type: String,
         required: [true,"Role is required!"],
-        enum:["individual","shopkeeper"]
+        enum:["individual","shopkeeper", "role"]
     },
     refreshToken: {
       type: String,
