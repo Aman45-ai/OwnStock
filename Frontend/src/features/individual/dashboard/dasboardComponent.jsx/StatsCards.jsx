@@ -1,9 +1,9 @@
 import { Clock, Package, Receipt, ShieldCheck } from 'lucide-react'
 import { useContext } from 'react'
-import { IndividualContext } from '../../../../context/IndividualContext'
+import { AppContext } from '../../../../context/AppContext'
 const StatsCards = () => {
   
-  const { products } = useContext(IndividualContext)
+  const { products } = useContext(AppContext)
   const totalPrice = products.reduce((total, product)=>{
     return total+Number(product.price)
   },0)

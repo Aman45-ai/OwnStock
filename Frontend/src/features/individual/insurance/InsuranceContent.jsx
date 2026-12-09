@@ -11,11 +11,11 @@ import {
 } from 'lucide-react'
 
 import { useForm } from 'react-hook-form'
-import { IndividualContext } from '../../../context/IndividualContext'
 import product from '../../../assets/product.png'
 import { useContext, useState } from 'react'
 import { PolicyStatus } from '../../../utils/PolicyStatus'
 import { useNavigate } from 'react-router-dom'
+import { AppContext } from '../../../context/AppContext'
 
 
 const InsuranceContent = () => {
@@ -25,7 +25,7 @@ const InsuranceContent = () => {
 
 
     const navigate = useNavigate()
-    const { insurance } = useContext(IndividualContext)
+    const { insurance } = useContext(AppContext)
     const { register } = useForm()
 
     const activeInsurance = insurance.filter((values) => {

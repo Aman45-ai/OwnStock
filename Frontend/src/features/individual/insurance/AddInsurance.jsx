@@ -10,11 +10,11 @@ import {
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { useContext } from 'react'
-import { IndividualContext } from '../../../context/IndividualContext'
+import { AppContext } from '../../../context/AppContext'
 
 const AddInsurance = () => {
   const navigate = useNavigate()
-  const { insurance, setInsurance } = useContext(IndividualContext)
+  const { insurance, setInsurance } = useContext(AppContext)
   const {
     register,
     handleSubmit,

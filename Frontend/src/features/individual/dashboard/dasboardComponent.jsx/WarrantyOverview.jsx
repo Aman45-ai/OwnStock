@@ -1,11 +1,11 @@
 import { Check, Clock, X } from 'lucide-react'
 import { useContext } from 'react'
-import { IndividualContext } from '../../../../context/IndividualContext'
 import { Warranty } from '../../../../utils/Warranty'
+import { AppContext } from '../../../../context/AppContext'
 
 const WarrantyOverview = () => {
 
-    const { products } = useContext(IndividualContext)
+    const { products } = useContext(AppContext)
 
     const warranties = products.filter((value) => {
         return value.warrantyExpiry

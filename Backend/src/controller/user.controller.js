@@ -63,7 +63,10 @@ const login = async (req, res) => {
     if (emailMatch) {
       passwordMatch = await bcrypt.compare(password, emailMatch.password);
     } else {
-      return res.status(401).send("Invalid Credentials");
+      return res.status(401).send({
+        success: false,
+        message: "Invalid Credentials"
+      });
     }
 
     if (passwordMatch) {
@@ -88,16 +91,23 @@ const login = async (req, res) => {
       });
 
       res.status(200).send({
+        success: true,
         message: "Login Successfull",
         role: emailMatch.role,
         accessToken,
       });
     } else {
-      res.status(401).send("Invalid Credentials");
+      res.status(401).send({
+        success: false,
+        message: "Invalid Credentials!"
+      });
     }
   } catch (error) {
     console.log("Internal Server Error", error);
-    res.status(500).send("Internal Server Error");
+    res.status(500).send({
+      success: false,
+      message: "Internal Server Error"
+    });
   }
 };
 

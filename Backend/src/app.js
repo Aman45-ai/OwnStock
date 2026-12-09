@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import individualRoutes from "./routes/individual.routes.js";
 import shopkeeperRoutes from "./routes/shopkeeper.routes.js";
 import adminRoutes from "./routes/admin.routes.js";
+import cors from "cors"
 
 await connectDB();
 

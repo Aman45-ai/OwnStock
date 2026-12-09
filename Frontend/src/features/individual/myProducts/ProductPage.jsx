@@ -2,13 +2,13 @@ import React, { useContext } from 'react'
 import { ArrowLeft, Pencil, Trash2, Package, CalendarDays, Tag, Hash, Store, IndianRupee, ShieldCheck, Upload, Download, MoreVertical, Wrench, Bell, Archive, FileText, Apple } from 'lucide-react'
 import product from '../../../assets/product.png'
 import { useNavigate, useParams } from 'react-router-dom'
-import { IndividualContext } from '../../../context/IndividualContext'
 import { Warranty } from '../../../utils/Warranty'
+import { AppContext } from '../../../context/AppContext'
 
 const ProductDetails = () => {
     const navigate = useNavigate()
     const { id } = useParams()
-    const { products } = useContext(IndividualContext)
+    const { products } = useContext(AppContext)
     const selectedProduct = products.find((value) => {
         return value.id == id
     })

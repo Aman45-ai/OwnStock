@@ -15,13 +15,11 @@ const userSchema = new mongoose.Schema({
     password:{
         type: String,
         required: [true,"Password is required!"],
-        match:[/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/, "Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)."]
-        
     },
     role:{
         type: String,
         required: [true,"Role is required!"],
-        enum:["individual","shopkeeper", "role"]
+        enum:["individual","shopkeeper", "admin"]
     },
     refreshToken: {
       type: String,

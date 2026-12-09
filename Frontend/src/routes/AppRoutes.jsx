@@ -25,12 +25,12 @@ import AdminDashboard from "../features/admin/dashboard/Dashboard";
 import AdminSection from "../features/admin/AdminSection";
 
 import ProtectedRoute from "./ProtectedRoutes";
-import { ROLES } from "../utils/roles";
 
 const AppRoutes = () => {
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
+
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
 
@@ -44,7 +44,7 @@ const AppRoutes = () => {
         element={<Navigate to="/signup" replace />}
       />
 
-      <Route element={<ProtectedRoute role={ROLES.INDIVIDUAL} />}>
+      <Route element={<ProtectedRoute allowedRole="individual" />}>
         <Route path="/individual" element={<IndividualLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<Dashboard />} />
@@ -58,7 +58,8 @@ const AppRoutes = () => {
         </Route>
       </Route>
 
-      <Route element={<ProtectedRoute role={ROLES.SHOPKEEPER} />}>
+
+      <Route element={<ProtectedRoute allowedRole="shopkeeper" />}>
         <Route path="/shopkeeper" element={<ShopkeeperLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<ShopkeeperDashboard />} />
@@ -67,7 +68,7 @@ const AppRoutes = () => {
         </Route>
       </Route>
 
-      <Route element={<ProtectedRoute role={ROLES.ADMIN} />}>
+      <Route element={<ProtectedRoute allowedRole="admin" />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />

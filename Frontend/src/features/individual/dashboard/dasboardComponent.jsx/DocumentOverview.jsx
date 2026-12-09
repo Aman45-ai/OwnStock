@@ -1,10 +1,10 @@
 import { FileText } from 'lucide-react'
 import { useContext } from 'react'
-import { IndividualContext } from '../../../../context/IndividualContext'
 import { useNavigate } from 'react-router-dom'
+import { AppContext } from '../../../../context/AppContext'
 const DocumentOverview = () => {
     const navigate = useNavigate()
-    const { documents } = useContext(IndividualContext)
+    const { documents } = useContext(AppContext)
     let empty = (
         <div className="w-full max-w-full mx-auto col-span-full mt-5">
             <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-[#0B121D] px-6 py-16 text-center">

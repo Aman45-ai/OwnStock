@@ -1,6 +1,6 @@
 
-import User from "../../model/user.model.js";
-import { Inventory } from "../../model/shopkeeper.model.js";
+import User from "../model/auth.model.js";
+import { Inventory } from "../model/shopkeeper.model.js";
 
 const getAllUsers = async (req, res) => {
   try {

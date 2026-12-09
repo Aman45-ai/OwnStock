@@ -2,10 +2,10 @@ import { Search } from 'lucide-react'
 import { useContext     } from 'react'
 import { useForm } from 'react-hook-form'
 import { useNavigate } from 'react-router-dom'
-import { IndividualContext } from '../../../context/IndividualContext'
+import { AppContext } from '../../../context/AppContext'
 
 const ProductBar = ({ setSearch, setCategory, setStatus }) => {
-    const { products } = useContext(IndividualContext)
+    const { products } = useContext(AppContext)
     const navigate = useNavigate()
     const { register } = useForm()
     return (

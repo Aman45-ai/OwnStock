@@ -1,12 +1,12 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react'
 import { useContext } from 'react'
-import { IndividualContext } from '../../../../context/IndividualContext'
 import { PolicyStatus } from '../../../../utils/PolicyStatus'
 import { useNavigate } from 'react-router-dom'
+import { AppContext } from '../../../../context/AppContext'
 
 const InsuranceOverview = () => {
     const navigate = useNavigate();
-    const { insurance } = useContext(IndividualContext)
+    const { insurance } = useContext(AppContext)
 
     const activeInsurance = insurance.filter((value) => {
         return PolicyStatus(value).status === "Active"

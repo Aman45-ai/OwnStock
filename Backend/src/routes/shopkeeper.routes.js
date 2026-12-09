@@ -1,17 +1,17 @@
 
 import { Router } from "express";
 import authMiddleware from "../middleware/auth.middleware.js";
+import shopkeeperController from "../controller/shopkeeper.controller.js"
 
-import inventoryController from "../controller/shopkeeper/inventory.controller.js";
 
 
 const shopkeeperRoutes = Router();
 
 shopkeeperRoutes.use(authMiddleware);
 
-shopkeeperRoutes.post("/add-products", inventoryController.addProduct);
-shopkeeperRoutes.post("/get-products", inventoryController.getProduct);
-shopkeeperRoutes.post("/create-sales", inventoryController.createSale);
-shopkeeperRoutes.post("/get-sales", inventoryController.getSale);
+shopkeeperRoutes.post("/add-products", shopkeeperController.addProduct);
+shopkeeperRoutes.post("/get-products", shopkeeperController.getProduct);
+shopkeeperRoutes.post("/create-sales", shopkeeperController.createSale);
+shopkeeperRoutes.post("/get-sales", shopkeeperController.getSale);
 
 export default shopkeeperRoutes;

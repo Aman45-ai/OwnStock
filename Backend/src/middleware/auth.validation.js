@@ -20,11 +20,9 @@ const validateRegister = [
   body("email").isEmail().withMessage("Please enter a valid email"),
   body("password").notEmpty().withMessage("Password id required!"),
   body("password")
-    .matches(
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-    )
+    .matches(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$!])[A-Za-z\d@#$!]{8,}$/)
     .withMessage(
-      "Password must contain at least 8 characters, 1 lowercase, 1 uppercase, 1 number and 1 special character",
+      "Password must contain uppercase, lowercase, number and special character",
     ),
   body("confirmPassword")
     .notEmpty()

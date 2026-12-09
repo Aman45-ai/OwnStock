@@ -1,14 +1,18 @@
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Boxes,
   ReceiptText,
-  Users,
+  LogOut,
   Package,
 } from "lucide-react";
+import { toast } from "sonner";
+import authServices from "../../services/auth.services";
 
 const Sidebar = () => {
+  const navigate = useNavigate();
+
   const menuItems = [
     {
       name: "Dashboard",
@@ -27,9 +31,25 @@ const Sidebar = () => {
     },
   ];
 
+  const handleLogout = async () => {
+    try {
+      await authServices.logoutApi("/auth/logout");
+
+      localStorage.removeItem("accessToken");
+      localStorage.removeItem("currentUser");
+
+      toast.success("Logged out successfully!");
+      navigate("/login");
+    } catch (error) {
+      console.log(error)
+      toast.error(
+        error.response?.data?.message || "Logout failed!"
+      );
+    }
+  };
+
   return (
     <aside className="w-64 min-h-screen bg-[#100E08] border-r border-[#302719] flex flex-col">
-
       <div className="px-5 pt-7 pb-8">
         <div className="flex items-center justify-center gap-2">
           <Package size={43} className="text-[#13BFA9]" strokeWidth={1.8} />
@@ -39,7 +59,6 @@ const Sidebar = () => {
           </h1>
         </div>
       </div>
-
 
       <div className="px-5 mb-3">
         <p className="text-[#C49A4A] text-xs font-medium tracking-wider">
@@ -65,19 +84,24 @@ const Sidebar = () => {
             >
               {({ isActive }) => (
                 <>
-                  <Icon
-                    size={22}
-                    strokeWidth={isActive ? 2.2 : 1.8}
-                  />
-                  <span className="text-base font-medium">
-                    {item.name}
-                  </span>
+                  <Icon size={22} strokeWidth={isActive ? 2.2 : 1.8} />
+                  <span className="text-base font-medium">{item.name}</span>
                 </>
               )}
             </NavLink>
           );
         })}
       </nav>
+
+      <div className="px-3 pb-4">
+        <button
+          onClick={handleLogout}
+          className="w-full flex items-center gap-4 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-all duration-200"
+        >
+          <LogOut size={21} />
+          <span className="text-base font-medium">Logout</span>
+        </button>
+      </div>
 
       <div className="p-5 border-t border-[#302719]">
         <p className="text-xs text-[#77736B] text-center">

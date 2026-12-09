@@ -1,11 +1,28 @@
-import { useContext } from 'react'
-import { Navigate, Outlet } from 'react-router-dom'
-import { IndividualContext } from '../context/IndividualContext'
 
-const ProtectedRoute = () => {
-    const { currentUser } = useContext(IndividualContext)
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { useContext } from "react";
+import { AppContext } from "../context/AppContext";
 
-    return currentUser ? <Outlet /> : <Navigate to="/individual/login" replace />
-}
+const ProtectedRoute = ({ allowedRole }) => {
+  const { isLoggedIn, currentUser, accessToken } = useContext(AppContext);
+  const location = useLocation();
 
-export default ProtectedRoute
+  const token = accessToken || localStorage.getItem("accessToken");
+
+  const storedUser = currentUser ||
+    JSON.parse(localStorage.getItem("currentUser") || "null");
+
+  const loggedIn = isLoggedIn || Boolean(token);
+
+  if (!loggedIn) {
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  if (storedUser?.role !== allowedRole) {
+    return <Navigate to="/" replace />;
+  }
+
+  return <Outlet />;
+};
+
+export default ProtectedRoute;

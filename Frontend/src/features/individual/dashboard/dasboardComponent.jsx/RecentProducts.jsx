@@ -1,12 +1,12 @@
 import { ArrowRight, Package } from 'lucide-react'
 import product from '../../../../assets/product.png'
 import { useContext } from 'react'
-import { IndividualContext } from '../../../../context/IndividualContext'
 import { useNavigate } from 'react-router-dom'
+import { AppContext } from '../../../../context/AppContext'
 
 const RecentProducts = () => {
     const navigate = useNavigate()
-    const { products } = useContext(IndividualContext)
+    const { products } = useContext(AppContext)
 
     let empty = (
         <div className="w-full max-w-full mx-auto col-span-full mt-5">

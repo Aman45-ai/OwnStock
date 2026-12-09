@@ -2,10 +2,10 @@ import { ArrowLeft, Calendar, FileText } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { useContext } from 'react'
-import { IndividualContext } from '../../../context/IndividualContext'
+import { AppContext } from '../../../context/AppContext'
 
 const UploadDocument = () => {
-  const { documents, setDocuments } = useContext(IndividualContext)
+  const { documents, setDocuments } = useContext(AppContext)
   const navigate = useNavigate()
 
   const {

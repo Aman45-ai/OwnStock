@@ -2,12 +2,13 @@ import logo from '../../assets/logo.png'
 import { File, Home, LogOut, Menu, Package2, ShieldCheck, X } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useContext, useState } from 'react'
-import { IndividualContext } from '../../context/IndividualContext'
+import { AppContext } from '../../context/AppContext'
+
 
 const DashboardSidebar = () => {
 
     const navigate = useNavigate()
-    const { setCurrentUser } = useContext(IndividualContext)
+    const { setCurrentUser } = useContext(AppContext)
     const [isOpen, setIsOpen] = useState(false)
 
     const sidebarItems = [

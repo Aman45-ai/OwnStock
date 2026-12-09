@@ -2,11 +2,12 @@ import { ArrowLeft, Calendar, FileText, Package, ShieldCheck, Store } from 'luci
 import { useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { useContext } from 'react'
-import { IndividualContext } from '../../../context/IndividualContext'
+import { AppContext } from '../../../context/AppContext'
+
 
 const AddProduct = () => {
     const navigate = useNavigate()
-    const {products,setProducts} = useContext(IndividualContext)
+    const {products,setProducts} = useContext(AppContext)
     const {
         register,
         handleSubmit,

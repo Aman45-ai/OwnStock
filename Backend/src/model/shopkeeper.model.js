@@ -146,5 +146,4 @@ const salesSchema = new Schema(
 );
 
 export const Inventory = model("Inventory", inventorySchema);
-export const Customer = model("Customer", customerSchema);
 export const Sales = model("Sales", salesSchema);

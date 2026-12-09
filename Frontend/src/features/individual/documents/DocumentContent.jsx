@@ -1,14 +1,14 @@
 import { Download, FileText, Folder, Search, ShieldCheck, View, } from 'lucide-react'
 import { useContext, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { IndividualContext } from '../../../context/IndividualContext'
+import { AppContext } from '../../../context/AppContext'
 import { useNavigate } from 'react-router-dom'
 
 
 const DocumentContent = () => {
     const navigate = useNavigate()
     const { register } = useForm()
-    const { documents } = useContext(IndividualContext)
+    const { documents } = useContext(AppContext)
     const [search, setSearch] = useState("")
     const [type, setType] = useState("All")
 

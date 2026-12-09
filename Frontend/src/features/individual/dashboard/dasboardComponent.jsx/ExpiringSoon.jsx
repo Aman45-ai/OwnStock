@@ -1,10 +1,11 @@
 import { useContext } from 'react'
 import product from '../../../../assets/product.png'
-import { IndividualContext } from '../../../../context/IndividualContext'
+
 import { Package } from 'lucide-react'
+import { AppContext } from '../../../../context/AppContext'
 const ExpiringSoon = () => {
 
-    const { products } = useContext(IndividualContext)
+    const { products } = useContext(AppContext)
     const getDaysLeft = (value) =>{
         const expiryDate = new Date(value.warrantyExpiry).getTime()
         const warrantyTimeLeft = expiryDate - Date.now()
