@@ -22,6 +22,8 @@ const ProtectedRoute = ({ allowedRole }) => {
     return <Navigate to="/" replace />;
   }
 
+  
+
   return <Outlet />;
 };
 

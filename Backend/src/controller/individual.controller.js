@@ -232,7 +232,10 @@ const addDocument = async (req, res) => {
 const getDocument = async (req, res) => {
   try {
     const userId = req.userId;
-    const documents = await Document.find({ userId });
+    const documents = await Document.find({ userId }).populate(
+      "productId",
+      "productName",
+    );
 
     if (documents.length !== 0) {
       return res.status(200).send({
@@ -297,7 +300,10 @@ const deleteDocument = async (req, res) => {
     const { documentId } = req.params;
     const userId = req.userId;
 
-    const document = await Document.findOneAndDelete({ _id: documentId, userId });
+    const document = await Document.findOneAndDelete({
+      _id: documentId,
+      userId,
+    });
 
     if (!document) {
       return res.status(404).json({
@@ -405,7 +411,7 @@ const addInsurance = async (req, res) => {
 const getInsurance = async (req, res) => {
   try {
     const userId = req.userId;
-    const insurances = await Insurance.find({ userId });
+    const insurances = await Insurance.find({ userId }).populate("productId", "productName");
 
     if (insurances.length !== 0) {
       return res.status(200).send({
@@ -470,7 +476,10 @@ const deleteInsurance = async (req, res) => {
     const { insuranceId } = req.params;
     const userId = req.userId;
 
-    const insurance = await Insurance.findOneAndDelete({ _id: insuranceId, userId });
+    const insurance = await Insurance.findOneAndDelete({
+      _id: insuranceId,
+      userId,
+    });
 
     if (!insurance) {
       return res.status(404).json({
@@ -512,5 +521,5 @@ export default {
   addInsurance,
   getInsurance,
   getSingleInsurance,
-  deleteInsurance
+  deleteInsurance,
 };

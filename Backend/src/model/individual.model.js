@@ -21,7 +21,7 @@ const productSchema = new mongoose.Schema(
 
     category: {
       type: String,
-      required: [true, "Product categoruserIdy is required"],
+      required: [true, "Product category is required"],
       trim: true,
     },
 

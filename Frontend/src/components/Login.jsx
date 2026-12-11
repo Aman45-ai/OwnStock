@@ -14,10 +14,10 @@ const Login = () => {
     handleSubmit,
     formState: { errors },
   } = useForm();
-  const { setIsLoggedIn, setAccessToken } = useContext(AppContext);
+  const { setIsLoggedIn, setAccessToken, setCurrentUser } = useContext(AppContext);
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
-  const [currentUser, setCurrentUser] = useState(false);
+  
 
   const onSubmit = async (data) => {
     try {
